@@ -1,0 +1,185 @@
+﻿<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+
+<style>
+    /* ===== Warm Pastel Theme (based on #6B4423) ===== */
+    :root {
+        --primary-color: #DCC3B4; /* creamy beige */
+        --secondary-color: #E7D2C4; /* soft blush-beige */
+        --background-color: #F7F2EF; /* soft off-white */
+        --section-bg: #F2E7DF; /* warm light neutral */
+        --highlight-color: #D7D9D1; /* pale neutral hover */
+        --footer-bg: #E8E3DE; /* gentle contrast for footer */
+        --text-color: #4A3A2B; /* rich warm brown */
+        --accent-color: #B78B6B; /* soft brown accent */
+    }
+
+    body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+        color: var(--accent-color) !important;
+        font-weight: 700;
+    }
+
+    .navbar-nav .nav-link {
+        color: var(--text-color);
+        margin: 0 12px;
+        font-weight: 500;
+        transition: color 0.3s, border-bottom 0.3s;
+    }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+    /* ===== Hero Section ===== */
+    .hero {
+        background: url('/images/factory-bg.jpg') center/cover no-repeat;
+        position: relative;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--text-color);
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(242,231,223,0.6), rgba(230,214,205,0.6));
+        z-index: 0;
+    }
+
+    .hero h1 span {
+        color: var(--accent-color);
+    }
+
+    .btn-7pack {
+        background-color: var(--accent-color);
+        color: #fff;
+        border: none;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+        .btn-7pack:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            transform: scale(1.05);
+        }
+
+    .btn-outline-7pack {
+        border: 2px solid var(--accent-color);
+        color: var(--accent-color);
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-7pack:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+    /* ===== Sections ===== */
+    section {
+        background-color: var(--section-bg);
+        border-radius: 8px;
+        padding: 60px 20px;
+        margin-bottom: 40px;
+    }
+
+    .btn-primary {
+        background-color: var(--color-base);
+        border-color: var(--color-darker);
+        color: var(--color-lightest);
+    }
+
+        .btn-primary:hover {
+            background-color: var(--color-darker);
+            border-color: var(--color-darkest);
+        }
+
+        section:nth-child(even) {
+            background-color: var(--background-color);
+        }
+
+    /* ===== Footer ===== */
+    footer {
+        background-color: var(--footer-bg);
+        color: var(--text-color);
+        padding: 50px 0 20px;
+        margin-top: 80px;
+    }
+
+        footer a {
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+            footer a:hover {
+                color: var(--accent-color);
+            }
+
+    .social-icons a {
+        color: var(--text-color);
+        font-size: 1.4rem;
+        margin-right: 12px;
+        transition: color 0.3s;
+    }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+    .footer-bottom {
+        border-top: 1px solid var(--secondary-color);
+        margin-top: 20px;
+        padding-top: 10px;
+        font-size: 0.9rem;
+        color: #6c5e4d;
+    }
+</style>
+
+
+<div class="container my-5">
+    <h1 class="text-center mb-4">Contact Us</h1>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6851.834338974424!2d29.955052!3d30.832986999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5f7da49c6adb3%3A0xce0dd5cedd8739c4!2z2YXYtdmG2Lkg2LnYsdioINio2KfZgw!5e0!3m2!1sen!2seg!4v1762760579482!5m2!1sen!2seg"
+                        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <form>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>

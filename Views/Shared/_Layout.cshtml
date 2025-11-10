@@ -1,0 +1,240 @@
+﻿@{
+    var title = ViewData["Title"] ?? "7 Pack";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - 7 Pack</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="~/css/site.css" rel="stylesheet" />
+
+    <style>
+        /* ===== Pastel Brand Theme (based on #6B4423) ===== */
+        :root {
+            --primary-color: #B78B6B; /* soft brown accent */
+            --secondary-color: #D5BFAF; /* light beige */
+            --background-color: #F3ECE6; /* creamy background */
+            --section-bg: #F7F2EF; /* subtle off-white */
+            --highlight-color: #C7DCEC; /* pastel blue hover */
+            --footer-bg: #E8E3DE; /* gentle neutral for footer */
+            --text-color: #4A3A2B; /* warm brown text */
+            --rose-accent: #C78C8F; /* dusty rose */
+            --olive-accent: #C4BF8F; /* muted olive */
+            --sage-accent: #8AB6A0; /* pastel sage green */
+            --lilac-accent: #B39FC8; /* gentle lavender */
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background: url('/images/factory-bg.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            padding: 20px 0 10px;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            color: var(--primary-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+            .navbar-brand:hover {
+                color: var(--rose-accent);
+            }
+
+        .navbar-nav .nav-link {
+            color: var(--text-color);
+            font-weight: 500;
+            margin: 0 12px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link.active {
+                color: var(--primary-color);
+                border-bottom: 2px solid var(--rose-accent);
+            }
+
+       
+        /* ===== Search Button ===== */
+        .btn-search {
+            background-color: var(--primary-color);
+            border: none;
+            color: #fff;
+            padding: 6px 10px;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn-search:hover {
+                background-color: var(--secondary-color);
+                color: var(--text-color);
+            }
+
+        /* ===== Footer ===== */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--text-color);
+            padding: 50px 0 20px;
+            margin-top: 80px;
+        }
+
+            footer h5 {
+                color: var(--primary-color);
+                margin-bottom: 15px;
+                font-weight: 600;
+            }
+
+            footer a {
+                color: var(--text-color);
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+                footer a:hover {
+                    color: var(--rose-accent);
+                }
+
+        .social-icons a {
+            font-size: 1.4rem;
+            margin-right: 15px;
+            color: var(--primary-color);
+            transition: color 0.3s, transform 0.2s;
+        }
+
+            .social-icons a:hover {
+                color: var(--rose-accent);
+                transform: scale(1.15);
+            }
+
+        .footer-bottom {
+            border-top: 1px solid var(--secondary-color);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #6c5e4d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand fs-4" asp-controller="Home" asp-action="Index">7 Pack</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+
+
+                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "About Us" ? "active" : "")" asp-controller="Home" asp-action="About">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Our Products" ? "active" : "")" asp-controller="Home" asp-action="Products">Our Products</a></li>
+                        <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Our Factory" ? "active" : "")" asp-controller="Home" asp-action="Factory">Our Factory</a></li>
+
+                        <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Careers" ? "active" : "")" asp-controller="Home" asp-action="Careers">Careers</a></li>
+                        <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Contact Us" ? "active" : "")" asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Search Form -->
+                <form id="searchForm" class="d-flex ms-3">
+                    <input type="text" class="form-control me-2" placeholder="Search..." id="searchInput">
+                    <button class="btn btn-search" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main role="main" class="pb-3">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4">
+                    <h5>About 7Pack</h5>
+                    <p>7Pack delivers innovative, sustainable packaging solutions for industries around the world. We combine technology, quality, and design to meet global standards.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+                        <li><a asp-controller="Home" asp-action="Products">Our Products</a></li>
+                        <li><a asp-controller="Home" asp-action="Careers">Careers</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="bi bi-geo-alt-fill text-muted"></i> Alexandria, Egypt</p>
+                    <p><i class="bi bi-telephone-fill text-muted"></i> +20 100 777 6068</p>
+                    <p><i class="bi bi-envelope-fill text-muted"></i> info@7pack.net</p>
+                    <div class="social-icons mt-3">
+                        <a href="https://www.facebook.com/7pack.net/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.linkedin.com/posts/7packk_7pack-packaging-corrugated-activity-7380592009205579776-cSdq?utm_source=share&utm_medium=member_desktop" target="_blank"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://wa.me/201007776068" target="_blank">
+                            <i class="bi bi-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom text-center mt-4">
+                <p>&copy; @DateTime.Now.Year - 7Pack</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Search functionality -->
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                alert('Searching for: ' + query);
+                // Replace alert with real search logic
+            }
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
