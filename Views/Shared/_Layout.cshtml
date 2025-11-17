@@ -156,7 +156,21 @@
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a></li>
                         <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "About Us" ? "active" : "")" asp-controller="Home" asp-action="About">About Us</a></li>
-                        <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Our Products" ? "active" : "")" asp-controller="Home" asp-action="Products">Our Products</a></li>
+                 <li class="nav-item dropdown">
+                     <a class="nav-link dropdown-toggle @(ViewData["Title"]?.ToString() == "Our Products" ? "active" : "")"
+                        href="#"
+                        id="productsDropdown"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                         Our Products
+                     </a>
+
+                     <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+                         <li><a class="dropdown-item" asp-controller="Products" asp-action="Patterns">Patterns</a></li>
+                         <li><a class="dropdown-item" asp-controller="Products" asp-action="PrintingOptions">Printing</a></li>
+                     </ul>
+                 </li>
                         <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Our Factory" ? "active" : "")" asp-controller="Home" asp-action="Factory">Our Factory</a></li>
 
                         <li class="nav-item"><a class="nav-link @(ViewData["Title"]?.ToString() == "Careers" ? "active" : "")" asp-controller="Home" asp-action="Careers">Careers</a></li>
@@ -236,5 +250,16 @@
     </script>
 
     @RenderSection("Scripts", required: false)
+ <script>
+     const dropdown = document.querySelector('.nav-item.dropdown');
+     dropdown.addEventListener('mouseenter', () => {
+         const menu = dropdown.querySelector('.dropdown-menu');
+         menu.classList.add('show');
+     });
+     dropdown.addEventListener('mouseleave', () => {
+         const menu = dropdown.querySelector('.dropdown-menu');
+         menu.classList.remove('show');
+     });
+ </script>
 </body>
 </html>
