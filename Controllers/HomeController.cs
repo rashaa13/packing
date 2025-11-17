@@ -60,6 +60,18 @@ namespace packing.Controllers
             return View();
         }
 
+        // Industrial Packaging Page
+        public IActionResult IndustrialPackaging()
+        {
+            return View();
+        }
+
+        // Food Packaging Page
+        public IActionResult FoodPackaging()
+        {
+            return View();
+        }
+
         // Privacy Page (default)
         public IActionResult Privacy()
         {
